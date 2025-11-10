@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Συστήματα και Προέλευσης: ΠΟΠ, ΠΓΕ, ΕΠΙΠ</title>
+    <style>
+        :root {
+            --primary-color: #2c5aa0;
+            --secondary-color: #4a7bc8;
+            --accent-color: #f0b400;
+            --light-color: #f8f9fa;
+            --dark-color: #343a40;
+            --success-color: #28a745;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .page {
+            display: none;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            min-height: 600px;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 2rem;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            border: 1px solid #eaeaea;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.2rem;
+            text-align: center;
+        }
+        
+        .card-body {
+            padding: 1.5rem;
+        }
+        
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            display: block;
+            text-align: center;
+        }
+        
+        .examples {
+            background-color: var(--light-color);
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+        }
+        
+        .examples h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .examples ul {
+            padding-left: 1.5rem;
+        }
+        
+        .examples li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .comparison {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1.5rem 0;
+        }
+        
+        th, td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        th {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f8f9fa;
+        }
+        
+        .quiz-container {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .question {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .options {
+            margin-top: 1rem;
+        }
+        
+        .option {
+            margin-bottom: 0.5rem;
+            padding: 0.8rem;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+        }
+        
+        .option.selected {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        .correct {
+            background-color: var(--success-color) !important;
+            color: white;
+        }
+        
+        .incorrect {
+            background-color: #dc3545 !important;
+            color: white;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary-color);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            display: none;
+        }
+        
+        .result.success {
+            background-color: #d4edda;
+            color: #155724;
+            display: block;
+        }
+        
+        .result.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            display: block;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding: 1rem;
+            color: #6c757d;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 2rem;
+        }
+        
+        .process-steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .step {
+            flex: 0 0 18%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .step-number {
+            background-color: var(--primary-color);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 0.5rem;
+            font-weight: bold;
+        }
+        
+        .step-text {
+            font-size: 0.9rem;
+        }
+        
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        
+        .benefit-item {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .case-study {
+            background-color: #f0f7ff;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin: 1.5rem 0;
+            border-left: 4px solid var(--accent-color);
+        }
+        
+        .case-study h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-box {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            font-size: 1rem;
+        }
+        
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .process-steps {
+                flex-direction: column;
+            }
+            
+            .step {
+                flex: 0 0 100%;
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Συστήματα και Προέλευσης: ΠΟΠ, ΠΓΕ, ΕΠΙΠ</h1>
+            <p class="subtitle">Μια εκτεταμένη διαδραστική ανασκόπηση των προστατευόμενων καθεστώτων προέλευσης στην Ευρωπαϊκή Ένωση</p>
+        </header>
+        
+        <!-- Σελίδα 1: Εισαγωγή -->
+        <div class="page active" id="page1">
+            <h2>Σελίδα 1: Εισαγωγή στα Προστατευόμενα Καθεστώτα Προέλευσης</h2>
+            
+            <div class="intro">
+                <p>Τα <strong>Προστατευόμενα Καθεστώτα Προέλευσης</strong> αποτελούν ευρωπαϊκά σχήματα που προστατεύουν τα ονόματα γεωγραφικών περιοχών και παραδοσιακών προϊόντων. Στόχος τους είναι η διασφάλιση της αυθεντικότητας, της ποιότητας και της διατήρησης των παραδοσιακών μεθόδων παραγωγής.</p>
+                
+                <div class="stats-container">
+                    <div class="stat-box">
+                        <div class="stat-number">1,500+</div>
+                        <div class="stat-label">Προϊόντα με Προστασία ΠΟΠ/ΠΓΕ/ΕΠΙΠ στην ΕΕ</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">85+</div>
+                        <div class="stat-label">Ελληνικά Προϊόντα με Προστασία</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-number">75+</div>
+                        <div class="stat-label">Χώρες με Προστατευόμενα Προϊόντα</div>
+                    </div>
+                </div>
+                
+                <h3>Ιστορική Ανάπτυξη</h3>
+                <p>Η ιδέα της προστασίας γεωγραφικών ενδείξεων ξεκίνησε στις αρχές του 20ού αιώνα, με το Σύστημα της Λισαβόνας (1958) να αποτελεί το πρώτο διεθνές πλαίσιο. Η Ευρωπαϊκή Ένωση υιοθέτησε το πρώτο κανονιστικό πλαίσιο το 1992, το οποίο έχει εξελιχθεί σημαντικά με τα χρόνια.</p>
+                
+                <h3>Στόχοι και Σημασία</h3>
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <h4>Προστασία Καταναλωτών</h4>
+                        <p>Εξασφάλιση ότι οι καταναλωτές αγοράζουν αυθεντικά προϊόντα με γνωστή προέλευση και ποιότητα.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Ανάπτυξη Αγροτικών Περιοχών</h4>
+                        <p>Παρακίνηση οικονομικής ανάπτυξης σε αγροτικές περιοχές και διατήρηση τοπικών παραδόσεων.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Προστασία Πολιτιστικής Κληρονομιάς</h4>
+                        <p>Διατήρηση παραδοσιακών μεθόδων παραγωγής που αποτελούν μέρος της πολιτιστικής κληρονομιάς.</p>
+                    </div>
+                    <div class="benefit-item">
+                        <h4>Ανταγωνιστικό Πλεονέκτημα</h4>
+                        <p>Διάκριση των προϊόντων στην αγορά και προστασία από ανταγωνιστικές πρακτικές.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <div></div>
+                <button class="btn" onclick="showPage(2)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 2: Τα 3 Βασικά Καθεστώτα -->
+        <div class="page" id="page2">
+            <h2>Σελίδα 2: Τα 3 Βασικά Καθεστώτα Προστασίας</h2>
+            
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🏛️</span>
+                        <h3>ΠΟΠ - Προστατευόμενη Ονομασία Προέλευσης (PDO)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Ορισμός:</strong> Το προϊόν παράγεται, μεταποιείται και ετοιμάζεται σε συγκεκριμένη γεωγραφική περιοχή, χρησιμοποιώντας αναγνωρισμένο know-how.</p>
+                        <p><strong>Απαίτηση:</strong> Όλα τα στάδια παραγωγής πρέπει να πραγματοποιούνται στην συγκεκριμένη γεωγραφική περιοχή.</p>
+                        
+                        <h4>Κριτήρια Εφαρμογής:</h4>
+                        <ul>
+                            <li>Όλη η παραγωγική διαδικασία πραγματοποιείται στην περιοχή</li>
+                            <li>Χρήση παραδοσιακών μεθόδων παραγωγής</li>
+                            <li>Σύνδεση μεταξύ χαρακτηριστικών και γεωγραφικής περιοχής</li>
+                            <li>Αναγνώριση από την Ευρωπαϊκή Επιτροπή</li>
+                        </ul>
+                        
+                        <div class="examples">
+                            <h4>Παραδείγματα:</h4>
+                            <ul>
+                                <li><strong>Φέτα</strong> (Ελλάδα) - Γαλακτοκομικό προϊόν από πρόβειο και/ή κατσικίσιο γάλα</li>
+                                <li><strong>Παρμεζάνα Ρετζιάνο</strong> (Ιταλία) - Σκληρό τυρί από αγελαδινό γάλα</li>
+                                <li><strong>Σαμπανιά</strong> (Γαλλία) - Αφρώδες κρασί από περιοχή Καμπάνια</li>
+                                <li><strong>Ποντικέλικο λάδι</strong> (Κρήτη) - Εξαιρετικής ποιότητας ελαιόλαδο</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🏞️</span>
+                        <h3>ΠΓΕ - Προστατευόμενη Γεωγραφική Ένδειξη (PGI)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Ορισμός:</strong> Το προϊόν σχετίζεται με συγκεκριμένη γεωγραφική περιοχή, όπου τουλάχιστον ένα στάδιο παραγωγής, μεταποίησης ή προετοιμασίας πραγματοποιείται εκεί.</p>
+                        <p><strong>Απαίτηση:</strong> Τουλάχιστον ένα από τα στάδια παραγωγής πρέπει να πραγματοποιείται στην περιοχή.</p>
+                        
+                        <h4>Κριτήρια Εφαρμογής:</h4>
+                        <ul>
+                            <li>Τουλάχιστον ένα στάδιο παραγωγής στην περιοχή</li>
+                            <li>Ιδιαίτερη φήμη ή χαρακτηριστικά που σχετίζονται με την περιοχή</li>
+                            <li>Προστασία του ονόματος και της φήμης</li>
+                            <li>Αναγνώριση από την Ευρωπαϊκή Επιτροπή</li>
+                        </ul>
+                        
+                        <div class="examples">
+                            <h4>Παραδείγματα:</h4>
+                            <ul>
+                                <li><strong>Ελιές Καλαμάτας</strong> (Ελλάδα) - Ελιές από συγκεκριμένη ποικιλία στην Πελοπόννησο</li>
+                                <li><strong>Παστέλι</strong> (Ελλάδα) - Παραδοσιακό γλυκό με σησαμέλαιο και αμύγδαλα</li>
+                                <li><strong>Αμπελόφυλλα Χώρας</strong> (Ελλάδα) - Αμπελόφυλλα από την περιοχή Χώρας</li>
+                                <li><strong>Πορτοκαλί Σμύρνης</strong> (Τουρκία) - Ποιοτικό πορτοκάλι με ιδιαίτερη γεύση</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-header">
+                        <span class="card-icon">🏺</span>
+                        <h3>ΕΠΙΠ - Εγγυημένη Παραδοσιακή Προέλευση (TSG)</h3>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Ορισμός:</strong> Το προϊόν έχει συγκεκριμένα παραδοσιακά χαρακτηριστικά, είτε στη σύνθεση είτε στη μέθοδο παραγωγής, χωρίς απαραίτητη σύνδεση με γεωγραφική περιοχή.</p>
+                        <p><strong>Απαίτηση:</strong> Η παραγωγή πρέπει να ακολουθεί παραδοσιακή μέθοδο, αλλά μπορεί να γίνεται οπουδήποτε.</p>
+                        
+                        <h4>Κριτήρια Εφαρμογής:</h4>
+                        <ul>
+                            <li>Παραδοσιακή σύνθεση ή μέθοδος παραγωγής</li>
+                            <li>Χρονική διάρκεια (συνήθως τουλάχιστον 30 χρόνια)</li>
+                            <li>Δεν απαιτείται γεωγραφική σύνδεση</li>
+                            <li>Αναγνώριση από την Ευρωπαϊκή Επιτροπή</li>
+                        </ul>
+                        
+                        <div class="examples">
+                            <h4>Παραδείγματα:</h4>
+                            <ul>
+                                <li><strong>Νεαπόλιτα πίτσα</strong> (Ιταλία) - Πίτσα παρασκευασμένη με συγκεκριμένο τρόπο</li>
+                                <li><strong>Μοτσαρέλα</strong> (Ιταλία) - Τυρί με παραδοσιακή μέθοδο παραγωγής</li>
+                                <li><strong>Γκουακάμολε</strong> (Μεξικό) - Σάλτσα από αβοκάντο με παραδοσιακή συνταγή</li>
+                                <li><strong>Παστίτσιο</strong> (Ελλάδα) - Παραδοσιακό φαγητό με συγκεκριμένη συνταγή</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(1)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(3)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 3: Σύγκριση και Διαδικασίες -->
+        <div class="page" id="page3">
+            <h2>Σελίδα 3: Σύγκριση Καθεστώτων και Διαδικασίες Αναγνώρισης</h2>
+            
+            <div class="comparison">
+                <h3>Σύγκριση των Καθεστώτων Προστασίας</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Κριτήριο</th>
+                            <th>ΠΟΠ (PDO)</th>
+                            <th>ΠΓΕ (PGI)</th>
+                            <th>ΕΠΙΠ (TSG)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Σύνδεση με περιοχή</strong></td>
+                            <td>Όλη η παραγωγή στην περιοχή</td>
+                            <td>Τουλάχιστον ένα στάδιο παραγωγής στην περιοχή</td>
+                            <td>Δεν απαιτείται γεωγραφική σύνδεση</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Προστασία</strong></td>
+                            <td>Όνομα και μέθοδος παραγωγής</td>
+                            <td>Όνομα και φήμη</td>
+                            <td>Παραδοσιακή μέθοδος παραγωγής</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Περιορισμοί παραγωγής</strong></td>
+                            <td>Αυστηροί - μόνο στην περιοχή</td>
+                            <td>Μερικοί - τουλάχιστον ένα στάδιο στην περιοχή</td>
+                            <td>Κανένας - μόνο η μέθοδος παραγωγής</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Στόχος</strong></td>
+                            <td>Προστασία γεωγραφικής προέλευσης</td>
+                            <td>Προστασία φήμης και χαρακτηριστικών</td>
+                            <td>Διατήρηση παραδοσιακών μεθόδων</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Επίπεδο προστασίας</strong></td>
+                            <td>Υψηλό</td>
+                            <td>Μέτριο</td>
+                            <td>Χαμηλό</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Παραδείγματα</strong></td>
+                            <td>Φέτα, Παρμεζάνα</td>
+                            <td>Ελιές Καλαμάτας, Παστέλι</td>
+                            <td>Νεαπόλιτα πίτσα, Παστίτσιο</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <h3>Διαδικασία Αναγνώρισης Προϊόντος</h3>
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text">Αίτηση από ομάδα παραγωγών</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text">Εθνικός Έλεγχος</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text">Υποβολή στην ΕΕ</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text">Δημόσια Διαβούλευση</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text">Εγκριση & Καταχώριση</div>
+                </div>
+            </div>
+            
+            <div class="case-study">
+                <h4>Μελέτη Περίπτωσης: Φέτα ΠΟΠ</h4>
+                <p>Η αναγνώριση της Φέτας ως ΠΟΠ το 2002 αποτέλεσε σημαντικό ορόσημο για τα ελληνικά γαλακτοκομικά προϊόντα. Πριν από αυτό, το όνομα "φέτα" χρησιμοποιούνταν από πολλές χώρες για παρόμοια προϊόντα. Μετά την αναγνώριση, μόνο το τυρί που παράγεται στην Ελλάδα με συγκεκριμένες μεθόδους μπορεί να ονομάζεται φέτα.</p>
+                <p><strong>Αποτέλεσμα:</strong> Αύξηση των εξαγωγών κατά 85% σε 10 χρόνια και προστασία της ελληνικής γαλακτοκομικής βιομηχανίας.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(2)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(4)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 4: Οφέλη και Προκλήσεις -->
+        <div class="page" id="page4">
+            <h2>Σελίδα 4: Οφέλη, Προκλήσεις και Οικονομική Σημασία</h2>
+            
+            <h3>Οφέλη για Παραγωγούς και Περιοχές</h3>
+            <div class="benefits-list">
+                <div class="benefit-item">
+                    <h4>Οικονομικά Οφέλη</h4>
+                    <ul>
+                        <li>Υψηλότερες τιμές πώλησης (15-50% premium)</li>
+                        <li>Πρόσβαση σε νέες αγορές</li>
+                        <li>Μείωση της ανταγωνιστικής πίεσης</li>
+                        <li>Βελτίωση της εμπορικής διαπραγμάτευσης</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Κοινωνικά Οφέλη</h4>
+                    <ul>
+                        <li>Δημιουργία θέσεων εργασίας σε αγροτικές περιοχές</li>
+                        <li>Διατήρηση πληθυσμού σε απομακρυσμένες περιοχές</li>
+                        <li>Ενίσχυση της τοπικής οικονομίας</li>
+                        <li>Βελτίωση της ποιότητας ζωής</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Περιβαλλοντικά Οφέλη</h4>
+                    <ul>
+                        <li>Προώθηση βιώσιμων μεθόδων παραγωγής</li>
+                        <li>Προστασία της βιοποικιλότητας</li>
+                        <li>Διατήρηση παραδοσιακών ποικιλιών</li>
+                        <li>Συντήρηση τοπίου και φυσικών πόρων</li>
+                    </ul>
+                </div>
+                <div class="benefit-item">
+                    <h4>Πολιτιστικά Οφέλη</h4>
+                    <ul>
+                        <li>Διατήρηση παραδοσιακών γνώσεων</li>
+                        <li>Προστασία πολιτιστικής κληρονομιάς</li>
+                        <li>Ενίσχυση της τοπικής ταυτότητας</li>
+                        <li>Προώθηση του αγροτουρισμού</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <h3>Προκλήσεις και Περιορισμοί</h3>
+            <div class="examples">
+                <ul>
+                    <li><strong>Δαπανηρή διαδικασία:</strong> Η αίτηση για αναγνώριση μπορεί να κοστίσει χιλιάδες ευρώ και να διαρκέσει χρόνια</li>
+                    <li><strong>Περιορισμένη εφαρμογή:</strong> Δεν όλα τα προϊόντα μπορούν να πληρούν τα κριτήρια</li>
+                    <li><strong>Παραβιάσεις:</strong> Η προστασία δεν είναι πάντα αποτελεσματική σε διεθνές επίπεδο</li>
+                    <li><strong>Γραφειοκρατία:</strong> Οι παραγωγοί πρέπει να συμμορφώνονται με αυστηρούς κανόνες και ελέγχους</li>
+                    <li><strong>Ανάπτυξη μάρκετινγκ:</strong> Η προστασία από μόνη της δεν εγγυάται εμπορική επιτυχία</li>
+                </ul>
+            </div>
+            
+            <h3>Οικονομική Σημασία στην Ελλάδα</h3>
+            <div class="stats-container">
+                <div class="stat-box">
+                    <div class="stat-number">85+</div>
+                    <div class="stat-label">Ελληνικά Προϊόντα με Προστασία</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">1.2 δις €</div>
+                    <div class="stat-label">Ετήσια Αξία Πωλήσεων</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15,000+</div>
+                    <div class="stat-label">Επαγγελματίες που Εμπλέκονται</div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(3)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(5)">Επόμενη Σελίδα →</button>
+            </div>
+        </div>
+        
+        <!-- Σελίδα 5: Quiz και Συμπεράσματα -->
+        <div class="page" id="page5">
+            <h2>Σελίδα 5: Έλεγχος Γνώσεων και Συμπεράσματα</h2>
+            
+            <div class="quiz-container">
+                <h3>Δοκιμάστε τις Γνώσεις σας</h3>
+                <p>Απαντήστε στις παρακάτω ερωτήσεις για να ελέγξετε την κατανόησή σας:</p>
+                
+                <div class="question" id="q1">
+                    <h3>Ερώτηση 1: Ποιο από τα παρακάτω προϊόντα είναι χαρακτηριστικό παράδειγμα ΠΟΠ;</h3>
+                    <div class="options">
+                        <div class="option" data-correct="true">Φέτα</div>
+                        <div class="option">Παστέλι</div>
+                        <div class="option">Παστίτσιο</div>
+                        <div class="option">Αμπελόφυλλα Χώρας</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="q2">
+                    <h3>Ερώτηση 2: Ποια είναι η κύρια διαφορά μεταξύ ΠΟΠ και ΠΓΕ;</h3>
+                    <div class="options">
+                        <div class="option">Η γεύση του προϊόντος</div>
+                        <div class="option" data-correct="true">Η σύνδεση με τη γεωγραφική περιοχή παραγωγής</div>
+                        <div class="option">Η τιμή πώλησης</div>
+                        <div class="option">Η χρονική διάρκεια παραγωγής</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="q3">
+                    <h3>Ερώτηση 3: Τι προστατεύει κυρίως το καθεστώς ΕΠΙΠ;</h3>
+                    <div class="options">
+                        <div class="option">Την ακριβή γεωγραφική προέλευση</div>
+                        <div class="option">Την ποιότητα των πρώτων υλών</div>
+                        <div class="option" data-correct="true">Την παραδοσιακή μέθοδο παραγωγής</div>
+                        <div class="option">Την αποκλειστικότητα της περιοχής</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="q4">
+                    <h3>Ερώτηση 4: Ποιο από τα παρακάτω προϊόντα ταξινομείται ως ΠΓΕ;</h3>
+                    <div class="options">
+                        <div class="option">Παρμεζάνα</div>
+                        <div class="option">Σαμπανιά</div>
+                        <div class="option" data-correct="true">Ελιές Καλαμάτας</div>
+                        <div class="option">Ποντικέλικο λάδι</div>
+                    </div>
+                </div>
+                
+                <div class="question" id="q5">
+                    <h3>Ερώτηση 5: Ποιο καθεστώς δεν απαιτεί απαραίτητα γεωγραφική σύνδεση;</h3>
+                    <div class="options">
+                        <div class="option">ΠΟΠ</div>
+                        <div class="option">ΠΓΕ</div>
+                        <div class="option" data-correct="true">ΕΠΙΠ</div>
+                        <div class="option">Κανένα από τα παραπάνω</div>
+                    </div>
+                </div>
+                
+                <button class="btn" id="submit-quiz">Υποβολή Απαντήσεων</button>
+                <div class="result" id="quiz-result"></div>
+            </div>
+            
+            <div class="conclusion" style="margin-top: 2rem;">
+                <h3>Συμπεράσματα</h3>
+                <p>Τα προστατευόμενα καθεστώτα προέλευσης (ΠΟΠ, ΠΓΕ, ΕΠΙΠ) αποτελούν σημαντικά εργαλεία για την προστασία της ποιότητας, της αυθεντικότητας και της παραδοσιακής γνώσης. Δημιουργούν αξία για παραγωγούς, καταναλωτές και τοπικές κοινωνίες, ενώ συμβάλλουν στη βιώσιμη ανάπτυξη και στη διατήρηση της πολιτιστικής κληρονομιάς.</p>
+                
+                <p>Για την Ελλάδα, τα προστατευόμενα προϊόντα αποτελούν σημαντικό πλεονέκτημα στην αγροδιατροφική οικονομία, προσφέροντας ευκαιρίες για ανάπτυξη, δημιουργία θέσεων εργασίας και ενίσχυση των τοπικών οικονομιών.</p>
+            </div>
+            
+            <div class="navigation">
+                <button class="btn btn-secondary" onclick="showPage(4)">← Προηγούμενη Σελίδα</button>
+                <button class="btn" onclick="showPage(1)">Αρχική Σελίδα</button>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Εκτεταμένη Διαδραστική Ανασκόπηση - Συστήματα και Προέλευσης: ΠΟΠ, ΠΓΕ, ΕΠΙΠ</p>
+        </footer>
+    </div>
+
+    <script>
+        // Page navigation
+        function showPage(pageNumber) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(`page${pageNumber}`).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+        
+        // Quiz functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const options = document.querySelectorAll('.option');
+            const submitBtn = document.getElementById('submit-quiz');
+            const resultDiv = document.getElementById('quiz-result');
+            
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Remove selected class from siblings
+                    const siblings = this.parentElement.querySelectorAll('.option');
+                    siblings.forEach(sibling => {
+                        sibling.classList.remove('selected');
+                    });
+                    
+                    // Add selected class to clicked option
+                    this.classList.add('selected');
+                });
+            });
+            
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    let correctAnswers = 0;
+                    let totalQuestions = document.querySelectorAll('.question').length;
+                    
+                    // Check each question
+                    document.querySelectorAll('.question').forEach(question => {
+                        const selectedOption = question.querySelector('.option.selected');
+                        
+                        if (selectedOption) {
+                            if (selectedOption.hasAttribute('data-correct')) {
+                                selectedOption.classList.add('correct');
+                                correctAnswers++;
+                            } else {
+                                selectedOption.classList.add('incorrect');
+                                
+                                // Highlight correct answer
+                                const correctOption = question.querySelector('.option[data-correct="true"]');
+                                if (correctOption) {
+                                    correctOption.classList.add('correct');
+                                }
+                            }
+                        }
+                    });
+                    
+                    // Show result
+                    const percentage = (correctAnswers / totalQuestions) * 100;
+                    resultDiv.textContent = `Σωστές απαντήσεις: ${correctAnswers} από ${totalQuestions} (${percentage}%)`;
+                    
+                    if (percentage >= 80) {
+                        resultDiv.className = 'result success';
+                        resultDiv.textContent += ' - Εξαιρετική απόδοση!';
+                    } else if (percentage >= 60) {
+                        resultDiv.className = 'result success';
+                        resultDiv.textContent += ' - Καλή απόδοση!';
+                    } else {
+                        resultDiv.className = 'result error';
+                        resultDiv.textContent += ' - Χρειάζεται περισσότερη μελέτη.';
+                    }
+                    
+                    // Disable options after submission
+                    options.forEach(option => {
+                        option.style.pointerEvents = 'none';
+                    });
+                    
+                    submitBtn.disabled = true;
+                });
+            }
+        });
+    </script>
+</body>
+</html>
